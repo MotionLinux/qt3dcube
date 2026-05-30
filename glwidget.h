@@ -19,11 +19,13 @@ protected:
 
     void mousePressEvent(QMouseEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
+    void wheelEvent(QWheelEvent *event) override;
 
 private:
     void drawCube();
 
     float m_rotX = 30.0f;
     float m_rotY = -45.0f;
+    float m_zoom = 4.0f;
     QPoint m_lastPos;
 };

@@ -21,3 +21,4 @@ cmake --build build
 | Input | Action |
 |-------|--------|
 | Left-drag | Rotate cube |
+| Scroll wheel | Zoom in / out |

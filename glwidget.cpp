@@ -1,6 +1,7 @@
 #include "glwidget.h"
 
 #include <QOpenGLFunctions>
+#include <QWheelEvent>
 #include <QtMath>
 
 // 各面の頂点と色
@@ -61,7 +62,7 @@ void GLWidget::paintGL()
 {
     glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
     glLoadIdentity();
-    glTranslatef(0.0f, 0.0f, -4.0f);
+    glTranslatef(0.0f, 0.0f, -m_zoom);
     glRotatef(m_rotX, 1.0f, 0.0f, 0.0f);
     glRotatef(m_rotY, 0.0f, 1.0f, 0.0f);
     drawCube();
@@ -102,4 +103,11 @@ void GLWidget::mouseMoveEvent(QMouseEvent *event)
         m_rotY += delta.x() * 0.5f;
         update();
     }
+}
+
+void GLWidget::wheelEvent(QWheelEvent *event)
+{
+    m_zoom -= event->angleDelta().y() * 0.01f;
+    m_zoom = qBound(1.5f, m_zoom, 20.0f);
+    update();
 }
